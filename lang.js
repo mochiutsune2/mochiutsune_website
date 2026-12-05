@@ -34,6 +34,7 @@ const langData = {
       "もう4んだと思ってください",
       "もし生き返ったら喜んでください",
       "以上です",
+      "\\隠しコマンドもあるよ！！/",
     ],
 
     contact_mail_label: "メールアドレス",
@@ -152,6 +153,7 @@ const langData = {
       "Just assume I'm already d3ad",
       "If I come back to life, please celebrate",
       "That's all",
+      "\\There's a secret command too!!/",
     ],
 
     contact_mail_label: "Email",
@@ -270,6 +272,7 @@ const langData = {
       "就当我已经4了吧",
       "如果我复活了请为我开心",
       "以上",
+      "\\还有隐藏指令哦！！/",
     ],
 
     contact_mail_label: "邮箱",
@@ -388,6 +391,7 @@ const langData = {
       "그냥 이미 죽었다고 생각해 주세요",
       "만약 살아 돌아온다면 기뻐해 주세요",
       "이상입니다",
+      "\\숨겨진 커맨드도 있어요!!/",
     ],
 
     contact_mail_label: "이메일",
