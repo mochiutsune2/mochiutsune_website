@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- 何見ちゃってるんですか！！ -->
+
+<html lang="ja" class="page-contact">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 検索結果に表示しない -->
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="stylesheet" href="style.css">
+
+  <title>ご連絡</title>
+
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+</head>
+
+<body>
+
+  <!-- れたぼ(左右帯) -->
+
+  <div id="pillarbox">
+    <div class="pillar left"></div>
+    <div class="pillar right"></div>
+  </div>
+
+  <!-- =====　top　===== -->
+
+  <nav class="top-bar">
+    <a href="index.html" data-lang="nav_home">ホーム</a>
+    <span class="top-bar-sep">|</span>
+    <a href="contact.html" data-lang="nav_contact">ご連絡</a>
+    <span class="top-bar-sep">|</span>
+    <a href="guideline.html" data-lang="nav_guideline">ガイドライン</a>
+    <span class="top-bar-sep">|</span>
+    <div class="lang-selector">
+      <img src="img/icon_lang.png" alt="" class="lang-icon">
+      <select id="lang-select">
+        <option value="ja">JA</option>
+        <option value="en">EN</option>
+        <option value="zh">ZH</option>
+        <option value="ko">KO</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- ===== 
+　∧＿＿∧　　┌───────────────┐
+（＿@ v @)　∠ ここからほんへ  │
+│　 │utsu│　 └───────────────┘
+└───┴────┘  
+===== -->
+  <!-- 中身はlang.jsで -->
+  <!-- tadanoDodai -->
+  <div class="base-panel">
+
+    <main class="center-panel">
+
+      <div class="center-panel-img">
+        <img src="img/img_contact/img_contact_ja.png" data-banner="img_contact" alt="ご連絡">
+      </div>
+      <!-- メアド -->
+      <p class="mail-text"><span data-lang="contact_mail_label"></span> : mochiutsune@gmail.com</p>
+
+      <!-- ご依頼について -->
+      <div class="center-text-box">
+        <p class="center-text-heading" data-lang="contact_irai_title"></p>
+        <p data-lang-html="contact_irai_a"></p>
+
+        <!-- その他a -->
+        <p class="center-text-heading" data-lang="contact_other_title"></p>
+        <p data-lang-html="contact_other_a"></p>
+        <!-- その他b -->
+        <p class="center-text-note" data-lang-html="contact_other_b"></p>
+      </div>
+
+      <!-- homeButton -->
+      <a href="index.html" class="home-button">
+        <img src="img/img_home_button/img_home_button_ja.png" data-banner="img_home_button">
+      </a>
+
+    </main>
+    <footer class="page-footer">&copy; mochiutsune</footer>
+  </div>
+
+  <script src="lang.js"></script>
+
+</body>
+
+</html>

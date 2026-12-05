@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- 何見ちゃってるんですか！！ -->
+
+<html lang="ja" class="page-guideline">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 検索結果に表示させない -->
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="stylesheet" href="style.css">
+
+  <title>ガイドライン</title>
+
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+</head>
+
+<body>
+
+  <!-- れたぼ(左右帯) -->
+
+  <div id="pillarbox">
+    <div class="pillar left"></div>
+    <div class="pillar right"></div>
+  </div>
+
+  <!-- =====　top　===== -->
+
+  <nav class="top-bar">
+    <a href="index.html" data-lang="nav_home">ホーム</a>
+    <span class="top-bar-sep">|</span>
+    <a href="contact.html" data-lang="nav_contact">ご連絡</a>
+    <span class="top-bar-sep">|</span>
+    <a href="guideline.html" data-lang="nav_guideline">ガイドライン</a>
+    <span class="top-bar-sep">|</span>
+    <div class="lang-selector">
+      <img src="img/icon_lang.png" alt="" class="lang-icon">
+      <select id="lang-select">
+        <option value="ja">JA</option>
+        <option value="en">EN</option>
+        <option value="zh">ZH</option>
+        <option value="ko">KO</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- ===== 
+　∧＿＿∧　　┌───────────────┐
+（＿@ v @)　∠ ここからほんへ  │
+│　 │utsu│　 └───────────────┘
+└───┴────┘  
+===== -->
+  <!-- 中身はlang.jsで -->
+  <!-- tadanoDodai -->
+  <div class="base-panel">
+
+    <main class="center-panel">
+
+      <div class="center-panel-img">
+        <img src="img/img_guideline/img_guideline_ja.png" data-banner="img_guideline" alt="ガイドライン">
+      </div>
+
+      <!-- hajime -->
+      <div class="section-window">
+        <div class="section-window-body">
+          <p data-lang-html="guideline_hajime_text"></p>
+        </div>
+      </div>
+
+      <!-- 楽曲・MVの使用 -->
+      <details class="section-window">
+        <summary class="section-window-title">
+          <img src="img/icon_cd.png" class="section-window-icon">
+          <span data-lang="guideline_music_title"></span>
+        </summary>
+        <div class="section-window-body">
+          <p data-lang-html="guideline_music_a"></p>
+          <p data-lang-html="guideline_music_b"></p>
+          <p class="text-red" data-lang-html="guideline_music_c"></p>
+        </div>
+      </details>
+
+      <!-- イラストの使用 -->
+      <details class="section-window">
+        <summary class="section-window-title">
+          <img src="img/icon_img.png" class="section-window-icon">
+          <span data-lang="guideline_illust_title"></span>
+        </summary>
+        <div class="section-window-body">
+          <p data-lang="guideline_illust_a"></p>
+        </div>
+      </details>
+
+      <!-- 二次創作について -->
+      <details class="section-window">
+        <summary class="section-window-title">
+          <img src="img/icon_fa.png" class="section-window-icon">
+          <span data-lang="guideline_niji_title"></span>
+        </summary>
+        <div class="section-window-body">
+          <p data-lang="guideline_niji_a"></p>
+          <p data-lang="guideline_niji_b"></p>
+          <p data-lang="guideline_niji_c"></p>
+        </div>
+      </details>
+
+      <!-- 二次創作(AI使用)について -->
+      <details class="section-window">
+        <summary class="section-window-title">
+          <img src="img/icon_ai.png" class="section-window-icon">
+          <span data-lang="guideline_ai_title"></span>
+        </summary>
+        <div class="section-window-body">
+          <p data-lang-html="guideline_ai_a"></p>
+        </div>
+      </details>
+
+      <!-- 私的なDM・メールについて -->
+      <details class="section-window">
+        <summary class="section-window-title">
+          <img src="img/icon_letter.png" class="section-window-icon">
+          <span data-lang="guideline_fan_mail_title"></span>
+        </summary>
+        <div class="section-window-body">
+          <p data-lang-html="guideline_fan_mail_a"></p>
+        </div>
+      </details>
+
+      <!-- 禁止事項 -->
+      <details class="section-window">
+        <summary class="section-window-title">
+          <img src="img/icon_warning.png" class="section-window-icon">
+          <span data-lang="guideline_kinshi_title"></span>
+        </summary>
+        <div class="section-window-body">
+          <p data-lang-html="guideline_kinshi_a"></p>
+        </div>
+      </details>
+
+      <!-- タグ一覧 -->
+      <details class="section-window">
+        <summary class="section-window-title">
+          <img src="img/icon_tag.png" class="section-window-icon">
+          <span data-lang="guideline_tags_title"></span>
+        </summary>
+        <div class="section-window-body">
+          <p data-lang-html="guideline_tags_a"></p>
+          <p data-lang-html="guideline_tags_b"></p>
+          <p data-lang-html="guideline_tags_c"></p>
+        </div>
+      </details>
+
+      <!-- homeButton -->
+      <a href="index.html" class="home-button">
+        <img src="img/img_home_button/img_home_button_ja.png" data-banner="img_home_button">
+      </a>
+
+    </main>
+
+    <!-- cpr -->
+    <footer class="page-footer">&copy; mochiutsune</footer>
+  </div>
+
+  <script src="lang.js"></script>
+
+</body>
+
+</html>

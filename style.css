@@ -1,0 +1,907 @@
+/* fonts*/
+@font-face {
+  font-family: "FusionPixelJA";
+  src: url("font/fusion-pixel-font-12px-monospaced-ttf.woff2-v2026.11.10/fusion-pixel-12px-monospaced-ja.ttf.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "FusionPixelZH";
+  src: url("font/fusion-pixel-font-12px-monospaced-ttf.woff2-v2026.11.10/fusion-pixel-12px-monospaced-zh_hans.ttf.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "FusionPixelKO";
+  src: url("font/fusion-pixel-font-12px-monospaced-ttf.woff2-v2026.11.10/fusion-pixel-12px-monospaced-ko.ttf.woff2") format("woff2");
+}
+
+body {
+  margin: 0;
+  font-family: "FusionPixelJA", sans-serif;
+}
+
+html[lang="zh"] body {
+  font-family: "FusionPixelZH", "FusionPixelJA", sans-serif;
+}
+
+html[lang="ko"] body {
+  font-family: "FusionPixelKO", "FusionPixelJA", sans-serif;
+}
+
+/* bg*/
+@keyframes scroll_bg {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: -854px -480px;
+  }
+}
+
+@keyframes scroll_bg_guideline {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: -854px 0px;
+  }
+}
+
+@keyframes scroll_bg_contact {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 854px 0px;
+  }
+}
+
+/* bg かすたむ*/
+html {
+  background-color: #ffc6d2;
+  animation: scroll_bg 15s linear infinite;
+  background-image: url("img/background.png");
+}
+
+html.page-guideline {
+  background-color: #42b3fc;
+  animation: scroll_bg_guideline 15s linear infinite;
+  background-image: url("img/background2.png");
+}
+
+html.page-contact {
+  background-color: #ffeb86;
+  animation: scroll_bg_contact 15s linear infinite;
+  background-image: url("img/background3.png");
+}
+
+/* ===== れたぼすたーと(@v@) ===== */
+
+#pillarbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  /* 激しい主張(優先度) */
+  z-index: 10000;
+}
+
+/* 現物 */
+#pillarbox .pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc((100vw - 100vh * 4 / 3) / 2);
+  background-image: url("img/tile.png");
+  background-repeat: repeat;
+  background-size: 240px auto;
+  image-rendering: pixelated;
+}
+
+#pillarbox .pillar.left {
+  left: 0;
+}
+
+#pillarbox .pillar.right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  image-rendering: pixelated;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== れたぼえんど(-v-) ===== */
+
+/* ========== トップバーすたーと(@v@) ========== */
+.top-bar {
+  background: #000000;
+  color: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  padding: 0 calc((100vw - 100vh * 4 / 3) / 2);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 15px;
+}
+
+@media (max-aspect-ratio: 4/3) {
+  #pillarbox .pillar {
+    width: 0;
+  }
+
+  .top-bar {
+    padding: 0;
+  }
+}
+
+.top-bar a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.top-bar a:hover {
+  color: #ff99cc;
+}
+
+.top-bar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.top-bar-logo img {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+
+.top-bar-sep {
+  color: #888888;
+  user-select: none;
+}
+
+/* 言語ｓれくた*/
+.lang-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lang-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+
+#lang-select {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #666666;
+  font-family: "FusionPixelJA", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  height: 24px;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+#lang-select:hover,
+#lang-select:focus {
+  border-color: #ff99cc;
+  outline: none;
+}
+
+/* ========== トップバーえんど(-v-) ========== */
+
+/* ===== 
+　∧＿＿∧　　┌───────────────┐
+（＿@ v @)　∠ ここからほんへ  │
+│　 │utsu│　 └───────────────┘
+└───┴────┘  
+===== */
+
+/* ===== tadanoDodai ===== */
+.base-panel {
+  width: calc(100vh * 4 / 3);
+  max-width: 100%;
+  min-height: 100vh;
+  padding-top: 40px;
+  margin: 0 auto;
+  display: flex;
+}
+
+/* ===== 右パネすたーと(@v@) ===== */
+
+.right-img-layer {
+  position: fixed;
+  top: 40px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100vh * 4 / 3);
+  max-width: 100%;
+  background-image: url("img/img_gradation.png");
+  background-repeat: repeat-x;
+  background-position: bottom;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.right-img-box {
+  position: absolute;
+  bottom: 0;
+  left: 72.25%;
+  transform: translateX(-50%);
+  width: 55.5%;
+  max-width: calc((100vh - 40px) * 277 / 455);
+  aspect-ratio: 277 / 455;
+}
+
+.mochiutsune-img,
+.funya-img {
+  width: 100%;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mochiutsune-img {
+  height: 100%;
+}
+
+.mochiutsune-text {
+  position: absolute;
+  left: 44.5%;
+  right: 0;
+  bottom: 0;
+  background: #000000;
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* fc2すたーと */
+.fc2-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 1.4em;
+}
+
+.fc2-counter-num {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fc2-counter-num img {
+  display: inline-block;
+  vertical-align: middle;
+  height: 1.8em;
+  width: auto;
+}
+
+
+.fc2-clap {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.fc2-clap img {
+  display: block;
+  border: none;
+}
+
+/* fc2えんど */
+
+.mochiutsune-idle,
+.mochiutsune-kaiwa {
+  display: none;
+}
+
+.mochiutsune-text.idle .fc2-counter {
+  display: none;
+}
+
+.mochiutsune-text.idle .mochiutsune-idle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 1.4em;
+}
+
+.mochiutsune-idle-icon {
+  height: 1.1em;
+  width: auto;
+  display: block;
+}
+
+.mochiutsune-text.speaking .fc2-counter,
+.mochiutsune-text.speaking .mochiutsune-idle {
+  display: none;
+}
+
+.mochiutsune-text.speaking .mochiutsune-kaiwa {
+  display: block;
+}
+
+
+
+.funya-float {
+  position: absolute;
+  animation: float_funya 2.4s steps(1) infinite;
+}
+
+.funya {
+  left: -8%;
+  bottom: 4%;
+  width: 38%;
+}
+
+.funya2 {
+  right: -10%;
+  bottom: 14%;
+  width: 30%;
+  animation-delay: -1.2s;
+}
+
+/* efects */
+
+.funya-img.pop {
+  animation: pop_funya 0.28s ease-out;
+}
+
+.mochiutsune-img.pop {
+  animation: pop_mochiutsune 0.28s ease-out;
+}
+
+@keyframes float_funya {
+
+  0%,
+  87.5% {
+    transform: translateY(0);
+  }
+
+  12.5%,
+  75% {
+    transform: translateY(-4px);
+  }
+
+  25%,
+  62.5% {
+    transform: translateY(-8px);
+  }
+
+  37.5% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pop_funya {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.25);
+  }
+
+  70% {
+    transform: scale(0.88);
+  }
+}
+
+@keyframes pop_mochiutsune {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.06);
+  }
+
+  70% {
+    transform: scale(0.97);
+  }
+}
+
+/* ===== 右パネえんど(-v-) ===== */
+
+/* ===== 左パネすたーと(@v@) ===== */
+
+.left-panel {
+  width: 44.5%;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.link-button a,
+
+.banner-item {
+  transition: transform 0.1s ease;
+}
+
+.link-button a:hover,
+.banner-item:hover {
+  transform: translateY(-2px);
+}
+
+.link-button-panel {
+  border-image: url("img/window3.png") 16 fill / 16px repeat;
+  image-rendering: pixelated;
+
+  /* 9p隙間梅 */
+  background-color: #ffd998;
+  border-radius: 8px 8px 0 0;
+
+  padding: 2px 10px;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.link-button {
+  flex: 0 1 76px;
+  min-width: 0;
+}
+
+.link-button a {
+  display: block;
+  text-decoration: none;
+  color: #000000;
+}
+
+.link-button img {
+  width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+.link-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.2;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.info-panel {
+  flex: 1;
+  border-image: url("img/window.png") 16 fill / 16px repeat;
+  image-rendering: pixelated;
+
+  /* 9p隙間梅 */
+  background-color: #ffffff;
+  border-radius: 0 0 8px 8px;
+
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logo {
+  display: block;
+  width: 80%;
+  margin: -8px auto;
+  transition: transform 0.1s ease;
+}
+
+.logo:hover {
+  transform: scale(1.04);
+}
+
+/* ===== 
+  ┌───────────────┐
+  │バナーーーーーー │
+  └───────────────┘
+===== */
+
+.banner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.banner-item {
+  display: block;
+  width: 100%;
+}
+
+.banner-item img {
+  display: block;
+  width: 100%;
+}
+
+.banner-text {
+  margin: 4px 0 0;
+  padding: 2px 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #000000;
+  text-align: center;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.banner-text-fa {
+  background-color: #8ccbf5;
+}
+
+.banner-text-assets {
+  background-color: #7ee0b8;
+}
+
+/* ===== フリテキゾーン ===== */
+
+.free-text-box {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.free-text-box p {
+  margin: 0;
+}
+
+.free-text-box p+p {
+  margin-top: 2px;
+}
+
+.free-text-heading {
+  font-size: 16px;
+}
+
+.free-text-box p+.free-text-heading {
+  margin-top: 8px;
+}
+
+/* ===== フッター ===== */
+.panel-footer {
+  margin-top: auto;
+  padding-top: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #000000;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #ffffff;
+}
+
+.himitsu-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #ffffff;
+  -webkit-text-stroke: 0;
+}
+
+/* ===== 左パネえんど(-v-) ===== */
+
+
+/* ===== 
+　∧＿＿∧　　┌──────────────────┐
+（＿@ v @)　∠ すまほ用setting │
+│　 │utsu│　 └──────────────────┘
+└───┴────┘  
+===== */
+
+@media (max-width: 720px),
+(max-aspect-ratio: 1/1) {
+  .top-bar {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .top-bar-logo img {
+    height: 16px;
+  }
+
+  .lang-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  #lang-select {
+    font-size: 12px;
+    height: 22px;
+    padding: 0 4px;
+  }
+
+  .base-panel {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .right-img-layer {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: 58vh;
+    max-height: 120vw;
+  }
+
+  .right-img-box {
+    top: 0;
+    bottom: auto;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 125%;
+  }
+
+  .mochiutsune-text {
+    left: 0;
+    font-size: 13px;
+  }
+
+  .funya {
+    left: -2%;
+    bottom: 22%;
+  }
+
+  .funya2 {
+    right: -2%;
+    bottom: 30%;
+  }
+
+  .left-panel {
+    width: 100%;
+  }
+
+  .link-button-panel {
+    gap: 16px;
+  }
+
+  .link-button {
+    flex-basis: 72px;
+  }
+
+  .link-text {
+    font-size: 14px;
+  }
+}
+
+/* ===== Contact,Guideline様専用 ===== */
+
+.page-contact .base-panel,
+.page-guideline .base-panel {
+  flex-direction: column;
+  padding: 64px 0 16px;
+}
+
+.center-panel {
+  flex: 1;
+  width: 92%;
+  max-width: 720px;
+  margin: 0 auto;
+  border-image: url("img/window4.png") 16 fill / 16px repeat;
+  image-rendering: pixelated;
+
+
+
+  padding: 20px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.center-panel-img {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 640 / 238;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-panel-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.mail-text {
+  margin: 0;
+  padding: 12px 16px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1.4;
+  text-align: center;
+  word-break: break-word;
+}
+
+.center-text-box {
+  flex: 1;
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.center-text-box p {
+  margin: 0;
+}
+
+.center-text-box p+p {
+  margin-top: 4px;
+}
+
+.center-text-heading {
+  font-size: 16px;
+}
+
+.center-text-box p+.center-text-heading,
+.center-text-box p+.center-text-note {
+  margin-top: 12px;
+}
+
+.section-window {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.section-window-title {
+  margin: 0;
+  padding: 8px 16px;
+  background-color: #ffeb86;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 50%, transparent 50%);
+  color: #000000;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.4;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+summary.section-window-title {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+summary.section-window-title::-webkit-details-marker {
+  display: none;
+}
+
+summary.section-window-title::after {
+  content: "▼";
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.section-window-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+}
+
+details[open] .section-window-title {
+  border-bottom: 1px solid #000000;
+}
+
+details[open] .section-window-title::after {
+  content: "▲";
+}
+
+summary.section-window-title:hover {
+  background-color: #ffe055;
+}
+
+.section-window-body {
+  padding: 12px 16px;
+}
+
+.section-window-body p {
+  margin: 0;
+}
+
+.section-window-body p+p {
+  margin-top: 8px;
+}
+
+.text-red {
+  color: #e00000;
+}
+
+.home-button {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  margin: auto auto 0;
+  flex-shrink: 0;
+  transition: transform 0.1s ease;
+}
+
+.home-button:hover {
+  transform: translateY(-2px);
+}
+
+.home-button img {
+  display: block;
+  width: 100%;
+}
+
+.page-footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #000000;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #ffffff;
+}
+
+@media (max-width: 720px),
+(max-aspect-ratio: 1/1) {
+  .center-panel {
+    flex: 1;
+    padding: 16px 16px 26px;
+  }
+
+  .mail-text {
+    font-size: 18px;
+  }
+}
